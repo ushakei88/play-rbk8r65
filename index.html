@@ -293,6 +293,54 @@
     .tmrule{font-size:4.2vw}
     .big.tmfeel{font-size:10vw}
   }
+
+  /* 체스 */
+  .chbtn{background:linear-gradient(135deg,#495057,#212529)}
+  .chsetrow{display:flex;align-items:center;gap:1.5vw;font-size:clamp(18px,2.2vw,38px);flex-wrap:wrap;justify-content:center}
+  .chdot{display:inline-block;width:1em;height:1em;border-radius:50%;border:.25vh solid #555;vertical-align:-.15em}
+  .chdot.w{background:#fff} .chdot.b{background:#222}
+  #chscreen{background:linear-gradient(180deg,#f8f0e3,#efe2cc)}
+  #chMsg{position:absolute;top:10vh;left:3vw;right:3vw;text-align:center;font-size:clamp(18px,2.6vw,46px)}
+  .chwarn{color:#e03131}
+  .chmain{position:absolute;top:17vh;bottom:2vh;left:2vw;right:2vw;display:flex;align-items:center;justify-content:center;gap:3vw}
+  #chBoard{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:min(79vh,60vw);height:min(79vh,60vw);border:1vh solid #8b5a2b;border-radius:1vh;box-shadow:0 1vh 2vh rgba(0,0,0,.2)}
+  .chsq{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none}
+  .chsq.lt{background:#f0d9b5} .chsq.dk{background:#b58863}
+  .chsq.last{box-shadow:inset 0 0 0 100vh rgba(255,235,59,.35)}
+  .chsq.sel{box-shadow:inset 0 0 0 100vh rgba(80,200,120,.55)}
+  .chsq.check{box-shadow:inset 0 0 0 100vh rgba(255,0,0,.45)}
+  .chsq.dot::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(20,120,60,.55)}
+  .chsq.capt::after{content:"";position:absolute;inset:6%;border-radius:50%;border:.7vh solid rgba(220,40,40,.75)}
+  #chBoard.nopreview .chsq.dot::after,#chBoard.nopreview .chsq.capt::after{display:none}
+  .chp{font-size:min(7.6vh,5.8vw);line-height:1;position:relative;z-index:1;font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans",serif}
+  .chp.w{color:#fff;text-shadow:0 0 .25vh #000,0 0 .25vh #000,0 0 .25vh #000,0 .3vh .4vh rgba(0,0,0,.5)}
+  .chp.b{color:#1b1b1b;text-shadow:0 0 .25vh #fff8,0 .3vh .4vh rgba(0,0,0,.35)}
+  .chsq i{position:absolute;font-style:normal;font-size:min(1.6vh,1.2vw);opacity:.65}
+  .chsq .fl{right:.4vh;bottom:.2vh} .chsq .rk{left:.4vh;top:.2vh}
+  .chside{display:flex;flex-direction:column;gap:2vh;width:26vw}
+  .chpl{background:#fff;border-radius:1.6vh;padding:1vh 1.2vw;font-size:clamp(16px,2vw,34px);border:.4vh solid transparent}
+  .chpl.now{border-color:#40c057;box-shadow:0 0 1.5vh rgba(64,192,87,.5)}
+  .chcaps{font-size:.8em;letter-spacing:-.1em}
+  #chTip{min-height:8vh;background:#fffdf5;border-radius:1.6vh;padding:1vh 1.2vw;font-size:clamp(14px,1.6vw,28px)}
+  .chbtns{display:flex;flex-wrap:wrap;gap:1vh;font-size:clamp(14px,1.6vw,28px)}
+  #chEndBox{display:none;gap:1vw}
+  #chEndBox .big{white-space:nowrap;font-size:clamp(16px,1.8vw,32px)}
+  #chPromo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:2vh;padding:2vh 2vw;display:none;gap:1.5vw;align-items:center;flex-wrap:wrap;justify-content:center;box-shadow:0 2vh 4vh rgba(0,0,0,.3);z-index:30;font-size:clamp(18px,2.4vw,40px);max-width:90vw}
+  #chPromo>div{width:100%;text-align:center}
+  .chpbtn{background:#f0d9b5;border-radius:1.5vh;padding:1vh 1.4vw;display:flex;flex-direction:column;align-items:center}
+  .chpbtn .chp{font-size:8vh}
+  @media (orientation: portrait){
+    #chMsg{top:8vh;font-size:4.4vw}
+    .chmain{flex-direction:column;top:14vh;justify-content:flex-start;gap:1.5vh}
+    #chBoard{width:94vw;height:94vw}
+    .chp{font-size:9.4vw}
+    .chsq i{font-size:2.4vw}
+    .chside{width:94vw;gap:1vh}
+    .chpl{font-size:4vw;padding:.6vh 3vw}
+    #chTip{font-size:3.6vw;min-height:0}
+    .chbtns{font-size:3.6vw;justify-content:center}
+    #chEndBox{justify-content:center}
+  }
   /* 마음 놀이 */
   .scene{font-size:clamp(70px,11vw,200px);line-height:1}
   .opts{display:flex;flex-direction:column;gap:1.8vh;width:min(80vw,1200px)}
@@ -356,7 +404,8 @@
     .note{font-size:3.2vw}
     .card{width:29vw;padding:1.6vh 1vw}
     .big.card{font-size:4.2vw;border-radius:4vw}
-    .card .em{font-size:10vw}
+    .card .em{font-size:8.4vw}
+    .card{padding:1.1vh 1vw}
     .card small{font-size:.55em;white-space:normal}
     #menu{justify-content:flex-start;padding-top:11vh;overflow:auto}
     .card .em{font-size:15vw}
@@ -445,7 +494,7 @@
     <button class="pill" id="voiceToggle">꺼짐</button>
   </div>
   <div class="note" id="voiceNote"></div>
-  <div class="note" style="position:absolute;bottom:1vh;right:2vw;opacity:.4">v11</div>
+  <div class="note" style="position:absolute;bottom:1vh;right:2vw;opacity:.4">v12</div>
 </section>
 
 <!-- 놀이 고르기 -->
@@ -462,6 +511,7 @@
     <button class="big mcbtn card" data-game="mouse"><span class="em">🐭</span>생쥐만세<small>2~4명 같이</small></button>
     <button class="big ccbtn card" data-game="chicken"><span class="em">🐔</span>치킨차차<small>2~4명 같이</small></button>
     <button class="big tmbtn card" data-game="truth"><span class="em">🔍</span>진실의 마이크<small>다퉜을 때 화해</small></button>
+    <button class="big chbtn card" data-game="chess"><span class="em">♞︎</span>체스<small>2명 · 컴퓨터</small></button>
   </div>
   <div class="sub" id="menuSub"></div>
 </section>
@@ -547,6 +597,37 @@
 <section id="tmscreen" class="screen">
   <div class="topbar"><button class="icon" id="tmHome" title="놀이 고르기">🏠</button></div>
   <div id="tmBody"></div>
+</section>
+
+<!-- 체스: 누가 할까 -->
+<section id="chsetup" class="screen">
+  <h2>♞&#xFE0E; 체스 ♛&#xFE0E;</h2>
+  <div class="chsetrow"><span class="chdot w"></span><b>흰색 (먼저)</b><div class="pills" id="chWhow"></div></div>
+  <div class="chsetrow"><span class="chdot b"></span><b>검은색</b><div class="pills" id="chWhob"></div></div>
+  <div class="chsetrow"><b>🤖 컴퓨터 실력</b><div class="pills" id="chLv"><button class="pill sel" data-cl="1">쉬움</button><button class="pill" data-cl="2">보통</button><button class="pill" data-cl="3">어려움</button></div></div>
+  <div class="pills"><button class="pill sel" id="chPrev">👀 갈 수 있는 곳 미리 보기</button></div>
+  <div class="row"><button class="big green small" id="chGo">▶ 시작!</button><button class="big blue small" id="chBack">🎲 다른 놀이</button></div>
+</section>
+
+<!-- 체스 게임 -->
+<section id="chscreen" class="screen">
+  <div class="topbar"><button class="icon" id="chHome" title="놀이 고르기">🏠</button></div>
+  <div id="chMsg"></div>
+  <div class="chmain">
+    <div id="chBoard"></div>
+    <div class="chside">
+      <div id="chPlayers"></div>
+      <div id="chTip"></div>
+      <div class="chbtns">
+        <button class="pill" id="chHintB">💡 힌트</button>
+        <button class="pill" id="chUndo">↩️ 되돌리기</button>
+        <button class="pill sel" id="chPrevG">👀 미리 보기</button>
+        <button class="pill" id="chFlip">🔄 판 돌리기</button>
+      </div>
+      <div id="chEndBox"><button class="big green small" id="chAgain">🔁 한 판 더</button><button class="big blue small" id="chMenuB">🎲 다른 놀이</button></div>
+    </div>
+  </div>
+  <div id="chPromo"></div>
 </section>
 
 <!-- 같이 하기 결과 -->
@@ -791,6 +872,7 @@ document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{
   if(S.game==='mouse') return mcSetupScreen();
   if(S.game==='chicken') return ccSetupScreen();
   if(S.game==='truth') return tmStart();
+  if(S.game==='chess') return chSetupScreen();
   show('game'); $('#cheerTip').style.display = 'none'; $('#cheerBtn').style.display = S.mode==='duo' ? 'block' : 'none'; if(S.mode==='duo') showCheerTip();
   round(true);
 });
@@ -1909,6 +1991,262 @@ async function tmMakeUp(rid){
   sFan(); await wait(1500); if(!tmAlive(rid)) return;
   await say('민지야, 민국아, 화해해 줘서 고마워. 사랑해!'); sClap(); setTimeout(sClap,120);
 }
+
+
+// ================= 10. 체스 (공식 규칙: 캐슬링·앙파상·프로모션·체크메이트·스테일메이트·무승부) =================
+const CH_G = {k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const CH_NAME = {k:'킹',q:'퀸',r:'룩',b:'비숍',n:'나이트',p:'폰'};
+const CH_TIP = {k:'킹은 모든 방향으로 한 칸! 잡히면 지는 가장 중요한 말이에요.', q:'퀸은 가로·세로·대각선 어디든 쭉 갈 수 있는 가장 힘센 말!', r:'룩은 가로·세로로 쭉 가요.', b:'비숍은 대각선으로 쭉 가요.', n:'나이트는 L자로 뛰어요! 다른 말을 뛰어넘을 수 있어요.', p:'폰은 앞으로 한 칸(처음엔 두 칸), 잡을 때는 대각선 앞으로!'};
+const CH_VAL = {p:100,n:320,b:330,r:500,q:900,k:0};
+const CH_PST_P=[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0];
+const CH_PST_N=[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50];
+const CH_PST_C=[-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20];
+let CH=null;
+const chColor = p => p ? (p===p.toUpperCase() ? 'w' : 'b') : null;
+const chType = p => p.toLowerCase();
+function chInit(){
+  const back='rnbqkbnr';
+  const b=new Array(64).fill('');
+  for(let c=0;c<8;c++){ b[c]=back[c]; b[8+c]='p'; b[48+c]='P'; b[56+c]=back[c].toUpperCase(); }
+  return {b, turn:'w', cas:{K:true,Q:true,k:true,q:true}, ep:-1, half:0, full:1};
+}
+function chAttacked(st, sq, by){
+  const b=st.b, r=sq>>3, c=sq&7;
+  const pr = by==='w' ? r+1 : r-1;            // 공격하는 폰은 아래(백)/위(흑)에 있어요
+  if(pr>=0&&pr<8) for(const dc of [-1,1]){ const cc=c+dc; if(cc>=0&&cc<8){ const p=b[pr*8+cc]; if(p && chColor(p)===by && chType(p)==='p') return true; } }
+  for(const [dr,dc] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]){ const rr=r+dr, cc=c+dc; if(rr>=0&&rr<8&&cc>=0&&cc<8){ const p=b[rr*8+cc]; if(p&&chColor(p)===by&&chType(p)==='n') return true; } }
+  for(const [dr,dc] of [[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]]){
+    let rr=r+dr, cc=c+dc, d=1;
+    while(rr>=0&&rr<8&&cc>=0&&cc<8){ const p=b[rr*8+cc];
+      if(p){ if(chColor(p)===by){ const t=chType(p), diag=dr&&dc;
+          if(t==='q' || (diag&&t==='b') || (!diag&&t==='r') || (d===1&&t==='k')) return true; } break; }
+      rr+=dr; cc+=dc; d++; }
+  }
+  return false;
+}
+function chKing(st, col){ const k=col==='w'?'K':'k'; return st.b.indexOf(k); }
+function chInCheck(st, col){ return chAttacked(st, chKing(st,col), col==='w'?'b':'w'); }
+function chPseudo(st){
+  const b=st.b, me=st.turn, op=me==='w'?'b':'w', mv=[];
+  for(let sq=0;sq<64;sq++){ const p=b[sq]; if(!p||chColor(p)!==me) continue; const t=chType(p), r=sq>>3, c=sq&7;
+    if(t==='p'){
+      const d= me==='w'?-1:1, start= me==='w'?6:1, last= me==='w'?0:7, f=sq+d*8;
+      const push=(to,cap,flag)=>{ if((to>>3)===last){ for(const pr of ['q','r','b','n']) mv.push({from:sq,to,cap,promo:pr,flag}); } else mv.push({from:sq,to,cap,flag}); };
+      if(f>=0&&f<64&&!b[f]){ push(f,''); if(r===start && !b[f+d*8]) mv.push({from:sq,to:f+d*8,cap:'',flag:'dbl'}); }
+      for(const dc of [-1,1]){ const cc=c+dc; if(cc<0||cc>7) continue; const to=(r+d)*8+cc; if(to<0||to>63) continue;
+        if(b[to] && chColor(b[to])===op) push(to,b[to]);
+        else if(to===st.ep) mv.push({from:sq,to,cap:me==='w'?'p':'P',flag:'ep'}); }
+    } else if(t==='n'||t==='k'){
+      const offs= t==='n' ? [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]] : [[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
+      for(const [dr,dc] of offs){ const rr=r+dr, cc=c+dc; if(rr<0||rr>7||cc<0||cc>7) continue; const to=rr*8+cc; if(!b[to]||chColor(b[to])===op) mv.push({from:sq,to,cap:b[to]}); }
+      if(t==='k'){ // 캐슬링
+        const home= me==='w'?60:4, rk= me==='w'?'R':'r';
+        if(sq===home && !chAttacked(st,home,op)){
+          if(st.cas[me==='w'?'K':'k'] && !b[home+1] && !b[home+2] && b[home+3]===rk && !chAttacked(st,home+1,op) && !chAttacked(st,home+2,op)) mv.push({from:sq,to:home+2,cap:'',flag:'OO'});
+          if(st.cas[me==='w'?'Q':'q'] && !b[home-1] && !b[home-2] && !b[home-3] && b[home-4]===rk && !chAttacked(st,home-1,op) && !chAttacked(st,home-2,op)) mv.push({from:sq,to:home-2,cap:'',flag:'OOO'});
+        }
+      }
+    } else {
+      const dirs= t==='b' ? [[1,1],[1,-1],[-1,1],[-1,-1]] : t==='r' ? [[1,0],[-1,0],[0,1],[0,-1]] : [[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
+      for(const [dr,dc] of dirs){ let rr=r+dr, cc=c+dc; while(rr>=0&&rr<8&&cc>=0&&cc<8){ const to=rr*8+cc; if(b[to]){ if(chColor(b[to])===op) mv.push({from:sq,to,cap:b[to]}); break; } mv.push({from:sq,to,cap:''}); rr+=dr; cc+=dc; } }
+    }
+  }
+  return mv;
+}
+function chMake(st, m){
+  const b=st.b.slice(), p=b[m.from], me=st.turn, t=chType(p);
+  const cas={...st.cas}; let ep=-1;
+  b[m.to]= m.promo ? (me==='w'?m.promo.toUpperCase():m.promo) : p; b[m.from]='';
+  if(m.flag==='ep') b[m.to + (me==='w'?8:-8)]='';
+  if(m.flag==='dbl') ep=(m.from+m.to)/2;
+  if(m.flag==='OO'){ b[m.to-1]=b[m.to+1]; b[m.to+1]=''; }
+  if(m.flag==='OOO'){ b[m.to+1]=b[m.to-2]; b[m.to-2]=''; }
+  if(t==='k'){ if(me==='w'){cas.K=cas.Q=false;} else {cas.k=cas.q=false;} }
+  for(const [sq,key] of [[63,'K'],[56,'Q'],[7,'k'],[0,'q']]) if(m.from===sq||m.to===sq) cas[key]=false;
+  return {b, turn: me==='w'?'b':'w', cas, ep, half:(t==='p'||m.cap)?0:st.half+1, full: st.full+(me==='b'?1:0)};
+}
+function chLegal(st){ return chPseudo(st).filter(m=>!chInCheck(chMake(st,m), st.turn)); }
+const chKey = st => st.b.map(x=>x||'.').join('')+st.turn+Object.entries(st.cas).filter(e=>e[1]).map(e=>e[0]).join('')+st.ep;
+function chInsufficient(st){
+  const left=st.b.filter(x=>x && chType(x)!=='k');
+  if(!left.length) return true;
+  if(left.length===1 && ['b','n'].includes(chType(left[0]))) return true;
+  return false;
+}
+function chEval(st){ // 백 기준 점수
+  let s=0;
+  st.b.forEach((p,sq)=>{ if(!p) return; const t=chType(p), w=chColor(p)==='w', idx= w?sq:(56-(sq&~7))+(sq&7);
+    let v=CH_VAL[t] + (t==='p'?CH_PST_P[idx]: t==='n'?CH_PST_N[idx]: (t==='b'||t==='q')?CH_PST_C[idx]*0.6 : 0);
+    s+= w? v : -v; });
+  return s;
+}
+function chOrder(ms){ return ms.sort((a,b)=>(b.cap?CH_VAL[chType(b.cap)]*10-1:0)+(b.promo?800:0)-((a.cap?CH_VAL[chType(a.cap)]*10-1:0)+(a.promo?800:0))); }
+function chSearch(st, depth, alpha, beta, ply){
+  const ms=chLegal(st);
+  if(!ms.length) return chInCheck(st,st.turn) ? -100000+ply : 0;
+  if(depth===0){ const e=chEval(st); return st.turn==='w'?e:-e; }
+  let best=-Infinity;
+  for(const m of chOrder(ms)){ const v=-chSearch(chMake(st,m), depth-1, -beta, -alpha, ply+1); if(v>best) best=v; if(v>alpha) alpha=v; if(alpha>=beta) break; }
+  return best;
+}
+function chBest(st, level){
+  const ms=chOrder(chLegal(st)); if(!ms.length) return null;
+  const depth = level===1 ? 1 : level===2 ? 2 : 3;
+  let scored=ms.filter(m=>!m.promo||m.promo==='q').map(m=>({m, v:-chSearch(chMake(st,m), depth-1, -Infinity, Infinity, 1) + (level===1? Math.random()*160 : level===2 ? Math.random()*30 : Math.random()*4)}));
+  scored.sort((a,b)=>b.v-a.v);
+  return scored[0].m;
+}
+// ----- 화면 -----
+const chPlayerName = n => n==='컴퓨터' ? '컴퓨터' : ((n==='엄마'||n==='아빠') ? n : nameI(n));
+function chSetupScreen(){
+  hush(); S.rid++; S.game='chess';
+  const def = S.mode==='duo' ? ['민지','민국'] : [S.kid,'컴퓨터'];
+  ['w','b'].forEach((col,i)=>{ const box=$('#chWho'+col); box.innerHTML='';
+    Object.keys(MC_PEOPLE).forEach(n=>{ const bt=mk('button','pill'+(n===def[i]?' sel':''), `${MC_PEOPLE[n].face} ${n}`); bt.dataset.n=n;
+      bt.onclick=()=>{ box.querySelectorAll('.pill').forEach(x=>x.classList.remove('sel')); bt.classList.add('sel'); }; box.appendChild(bt); }); });
+  show('chsetup');
+  say('체스! 흰색과 검은색, 누가 할지 골라 줘. 흰색이 먼저 시작해!');
+}
+function chStart(){
+  const w=$('#chWhow .sel'), bk=$('#chWhob .sel'); if(!w||!bk){ say('흰색과 검은색을 모두 골라 줘!'); return; }
+  if(w.dataset.n===bk.dataset.n && w.dataset.n!=='컴퓨터'){ say('서로 다른 사람을 골라 줘!'); return; }
+  audio();
+  const lvBtn=$('#chLv .sel'); const level= lvBtn ? +lvBtn.dataset.cl : 1;
+  CH={ st:chInit(), hist:[], keys:{}, players:{w:w.dataset.n, b:bk.dataset.n}, level, sel:-1, moves:[], last:null, flip:false, over:false, caps:{w:[],b:[]}, preview: $('#chPrev').classList.contains('sel') };
+  CH.keys[chKey(CH.st)]=1;
+  CH.flip = (CH.players.w==='컴퓨터' && CH.players.b!=='컴퓨터');
+  show('chscreen'); $('#chEndBox').style.display='none'; chRender();
+  chTurn(++S.rid, true);
+}
+function chRender(){
+  const bd=$('#chBoard'); bd.innerHTML=''; bd.classList.toggle('nopreview', !CH.preview);
+  const st=CH.st, chk=chInCheck(st,st.turn) ? chKing(st,st.turn) : -1;
+  for(let i=0;i<64;i++){
+    const sq = CH.flip ? 63-i : i, r=sq>>3, c=sq&7, p=st.b[sq];
+    const d=mk('div','chsq '+(((r+c)&1)?'dk':'lt')); d.dataset.sq=sq;
+    if(CH.last && (sq===CH.last.from||sq===CH.last.to)) d.classList.add('last');
+    if(sq===CH.sel) d.classList.add('sel');
+    if(sq===chk) d.classList.add('check');
+    const mv=CH.moves.find(m=>m.to===sq);
+    if(mv) d.classList.add(mv.cap?'capt':'dot');
+    if(p) d.innerHTML=`<span class="chp ${chColor(p)}">${CH_G[chType(p)]}\uFE0E</span>`;
+    if((CH.flip? r===0 : r===7)) d.insertAdjacentHTML('beforeend',`<i class="fl">${'abcdefgh'[c]}</i>`);
+    if((CH.flip? c===7 : c===0)) d.insertAdjacentHTML('beforeend',`<i class="rk">${8-r}</i>`);
+    d.onclick=()=>chTap(sq);
+    bd.appendChild(d);
+  }
+  const pw=CH.players.w, pb=CH.players.b;
+  const who = (col,n)=>`<div class="chpl ${st.turn===col&&!CH.over?'now':''}"><span class="chdot ${col}"></span>${MC_PEOPLE[n].face} <b>${n}</b> <span class="chcaps">${CH.caps[col].map(x=>CH_G[chType(x)]+'\uFE0E').join('')}</span></div>`;
+  $('#chPlayers').innerHTML = who('b',pb)+who('w',pw);
+}
+const chMsg = t => $('#chMsg').innerHTML=t;
+const chIsBot = () => CH.players[CH.st.turn]==='컴퓨터';
+async function chTurn(rid, first){
+  if(rid!==S.rid || CH.over) return;
+  const st=CH.st, legal=chLegal(st), n=CH.players[st.turn], colK= st.turn==='w'?'흰색':'검은색';
+  CH.sel=-1; CH.moves=[]; chRender();
+  // 끝났는지
+  if(!legal.length){
+    if(chInCheck(st,st.turn)) return chEnd(rid, st.turn==='w'?'b':'w', '체크메이트');
+    return chEnd(rid, null, '스테일메이트(움직일 수 없어서 비김)');
+  }
+  if(st.half>=100) return chEnd(rid, null, '50수 동안 잡거나 폰을 안 움직여서 비김');
+  if(chInsufficient(st)) return chEnd(rid, null, '체크메이트할 말이 부족해서 비김');
+  if(CH.keys[chKey(st)]>=3) return chEnd(rid, null, '같은 모양이 세 번 나와서 비김');
+  const inChk=chInCheck(st,st.turn);
+  chMsg(`${MC_PEOPLE[n].face} <b>${n}</b> 차례 (${colK})${inChk?' — <span class="chwarn">체크! 킹을 지켜요!</span>':''}`);
+  if(first) await say('체스 시작! 흰색이 먼저야. 말을 누르면 갈 수 있는 곳이 보여.');
+  if(rid!==S.rid) return;
+  if(inChk) await say(`체크! ${chPlayerName(n)==='컴퓨터'?'컴퓨터':chPlayerName(n)}, 킹을 지켜야 해!`);
+  if(rid!==S.rid) return;
+  if(chIsBot()){
+    chMsg(`🤖 컴퓨터가 생각 중…`); await wait(450); if(rid!==S.rid) return;
+    const m=chBest(st, CH.level); if(m) chDo(rid, m);
+  }
+}
+function chTap(sq){
+  if(!CH || CH.over || chIsBot()) return;
+  audio();
+  const st=CH.st, p=st.b[sq];
+  const mv=CH.moves.find(m=>m.to===sq);
+  if(mv){
+    const opts=CH.moves.filter(m=>m.to===sq);
+    if(opts.length>1 && opts[0].promo) return chPromo(opts);
+    return chDo(S.rid, mv);
+  }
+  if(p && chColor(p)===st.turn){
+    CH.sel=sq; CH.moves=chLegal(st).filter(m=>m.from===sq);
+    sPop(); chRender();
+    $('#chTip').innerHTML=`${CH_G[chType(p)]}\uFE0E <b>${CH_NAME[chType(p)]}</b>: ${CH_TIP[chType(p)]}${CH.moves.length?'':' <span class="chwarn">(지금은 움직일 수 없어요)</span>'}`;
+    return;
+  }
+  CH.sel=-1; CH.moves=[]; chRender();
+}
+function chPromo(opts){
+  const box=$('#chPromo'); box.innerHTML='<div>어떤 말로 바꿀까요?</div>';
+  const col=CH.st.turn;
+  opts.forEach(m=>{ const bt=mk('button','chpbtn',`<span class="chp ${col}">${CH_G[m.promo]}\uFE0E</span><small>${CH_NAME[m.promo]}</small>`); bt.onclick=()=>{ box.style.display='none'; chDo(S.rid,m); }; box.appendChild(bt); });
+  box.style.display='flex'; say('폰이 끝까지 갔어! 어떤 말로 바꿀까? 보통은 퀸이 제일 좋아!');
+}
+async function chDo(rid, m){
+  if(rid!==S.rid || CH.over) return;
+  const st=CH.st, p=st.b[m.from], n=CH.players[st.turn];
+  CH.hist.push({st, last:CH.last, caps:{w:CH.caps.w.slice(), b:CH.caps.b.slice()}});
+  if(m.cap) CH.caps[st.turn].push(m.cap);
+  CH.st=chMake(st,m); CH.last={from:m.from,to:m.to}; CH.sel=-1; CH.moves=[];
+  const k=chKey(CH.st); CH.keys[k]=(CH.keys[k]||0)+1;
+  chRender();
+  m.cap ? sDing() : tone(520,700,.08,'triangle',.18);
+  const who = n==='컴퓨터' ? '컴퓨터' : chPlayerName(n);
+  let line = m.flag==='OO'||m.flag==='OOO' ? `${who} 캐슬링! 킹과 룩이 자리를 바꿨어.` :
+             m.promo ? `${who} 폰이 ${CH_NAME[m.promo]}${hasBatchim(CH_NAME[m.promo])?'으로':'로'} 변신!` :
+             m.cap ? `${who} ${CH_NAME[chType(p)]}${hasBatchim(CH_NAME[chType(p)])?'이':'가'} ${CH_NAME[chType(m.cap)]}${hasBatchim(CH_NAME[chType(m.cap)])?'을':'를'} 잡았어!${m.flag==='ep'?' 앙파상!':''}` :
+             `${who}, ${CH_NAME[chType(p)]} 이동.`;
+  $('#chTip').innerHTML='';
+  await say(line); if(rid!==S.rid) return;
+  chTurn(rid);
+}
+function chUndo(){
+  if(!CH || CH.over || !CH.hist.length) return;
+  hush(); S.rid++;
+  // 컴퓨터와 할 때는 컴퓨터 수까지 같이 되돌려요
+  let steps = (CH.players.w==='컴퓨터'||CH.players.b==='컴퓨터') ? 2 : 1;
+  while(steps-- && CH.hist.length){ const k=chKey(CH.st); CH.keys[k]--; const h=CH.hist.pop(); CH.st=h.st; CH.last=h.last; CH.caps=h.caps; }
+  say('한 수 되돌렸어. 다시 생각해 봐!'); chTurn(S.rid);
+}
+async function chHint(){
+  if(!CH || CH.over || chIsBot()) return;
+  chMsg('💡 좋은 수를 찾는 중…'); await wait(60);
+  const m=chBest(CH.st, 3); if(!m) return;
+  CH.sel=m.from; CH.moves=[m]; chRender();
+  const p=CH.st.b[m.from];
+  chMsg(`💡 힌트: 반짝이는 <b>${CH_NAME[chType(p)]}</b>를 표시된 칸으로!`);
+  say(`힌트! ${CH_NAME[chType(p)]}${hasBatchim(CH_NAME[chType(p)])?'을':'를'} 표시된 칸으로 옮겨 봐.`);
+}
+async function chEnd(rid, winCol, why){
+  CH.over=true; chRender();
+  const wn = winCol ? CH.players[winCol] : null, ln = winCol ? CH.players[winCol==='w'?'b':'w'] : null;
+  [CH.players.w, CH.players.b].forEach(n=>{ if(P[n]){ P[n].stars += (n===wn?5:2); } }); save();
+  chMsg(winCol ? `🏆 ${why}! ${MC_PEOPLE[wn].face} <b>${wn}</b> 승리!` : `🤝 무승부 — ${why}`);
+  $('#chEndBox').style.display='flex';
+  if(winCol) await overlay(`🏆 ${why}!<br>${MC_PEOPLE[wn].face} ${wn} 승리!`, `${why}! ${wn==='컴퓨터'?'컴퓨터':j(chPlayerName(wn),'이','가')} 이겼어!`);
+  else await overlay(`🤝 무승부!`, `무승부! ${why}. 둘 다 정말 잘했어!`);
+  if(rid!==S.rid) return;
+  if(ln && ln!=='컴퓨터') await say(`${(ln==='엄마'||ln==='아빠')?ln:call(ln)}, 끝까지 생각하면서 둔 게 정말 멋져! 지면서 배우는 게 체스야. 다음엔 이길 수 있어!`);
+  else if(ln==='컴퓨터' && wn!=='컴퓨터') await say(`컴퓨터를 이겼어! 정말 대단해!`);
+  if(rid!==S.rid) return;
+  if(wn && ln && wn!=='컴퓨터' && ln!=='컴퓨터') await say('체스가 끝나면 서로 악수하면서 좋은 게임이었어! 하고 말하는 거야. 해 볼까?');
+}
+
+(function(){
+  $('#chGo').onclick=chStart; $('#chBack').onclick=()=>openMenu(false); $('#chHome').onclick=()=>openMenu(false);
+  $('#chPrev').onclick=()=>$('#chPrev').classList.toggle('sel');
+  document.querySelectorAll('#chLv .pill').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#chLv .pill').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); });
+  $('#chUndo').onclick=chUndo; $('#chHintB').onclick=chHint;
+  $('#chFlip').onclick=()=>{ if(CH){ CH.flip=!CH.flip; chRender(); } };
+  $('#chPrevG').onclick=()=>{ if(CH){ CH.preview=!CH.preview; $('#chPrevG').classList.toggle('sel',CH.preview); chRender(); } };
+  $('#chAgain').onclick=()=>chSetupScreen(); $('#chMenuB').onclick=()=>openMenu(false);
+})();
 
 // ================= 같이 하기 결과 =================
 async function showResult(){
